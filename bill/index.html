@@ -159,5 +159,5 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){cancelAnimationFrame(frame)}
  else{start=performance.now()-elapsed;last=0;frame=requestAnimationFrame(tick)}
 });
-window.addEventListener('load',()=>{ if(!cover.hidden)return; cover.hidden=true; stage.hidden=false; begin(); });
+window.addEventListener('load',()=>{ if(cover.hidden)return; cover.hidden=true; stage.hidden=false; begin(); });
 </script></body></html>
