@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a10"><title>Christmas for Bill</title>
+<style>
+:root{color-scheme:dark;--accent:#e9c47b;--bg:#050a10;--panel:#0b151a;--muted:#9aacb1;--line:#24343a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#f5f0e5;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;min-height:100svh}
+button{font:600 15px system-ui,sans-serif;cursor:pointer;min-height:46px;border-radius:24px;border:1px solid var(--line);padding:10px 20px;color:#f5f0e5;background:#132127}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.primary{background:var(--accent);border-color:var(--accent);color:#101619}
+.cover{min-height:100svh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 42%,#163027 0%,#0a1518 40%,#050a10 78%)}
+.envelope{position:relative;text-align:center;width:min(100%,580px);padding:clamp(26px,6vw,64px) 24px;border:1px solid #456052;border-radius:26px;background:linear-gradient(145deg,#11241eaa,#091216e8);box-shadow:0 24px 80px #0006}
+.eyebrow,.terminal,.small{font-family:ui-monospace,Consolas,monospace}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);line-height:1.7}
+.seal{display:block;width:110px;height:110px;margin:22px auto;color:var(--accent)}
+h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em;line-height:1.1}
+h1{font-size:clamp(42px,8vw,76px);margin:12px 0}h2{font-size:clamp(32px,4.5vw,54px);margin:8px 0 18px}
+.cover p{color:var(--muted);font-family:Georgia,serif;font-size:19px;line-height:1.5;margin:0 0 22px}
+.stage{max-width:1220px;margin:auto;padding:clamp(12px,3vw,38px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.small{color:var(--muted);font-size:11px;letter-spacing:.08em}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:clamp(16px,3vw,36px);align-items:start}
+.scene{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:#050a10;box-shadow:0 0 50px #184c2b25}
+canvas{display:block;width:100%;height:auto;aspect-ratio:600/680}
+.side{min-width:0}.terminal{background:#0b151a;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.bar{padding:12px 14px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#e4665e}.dot:nth-child(2){background:#d5a04d}.dot:nth-child(3){background:#66a978}
+.bar span:last-child{margin-left:5px}
+pre{margin:0;padding:14px 12px;min-height:150px;height:165px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(10px,1.25vw,13px);line-height:1.55;color:#d6e3dd}
+.kw{color:#dc9acb}.str{color:#e5bd83}.fn{color:#83c9b1}.num{color:#a7bafa}.comment{color:#80949c}
+.progress{height:3px;background:#26363d}.progress i{display:block;width:0;height:100%;background:var(--accent)}
+.status{padding:9px 13px;color:var(--muted);font-size:11px}
+.message{margin-top:22px;padding:clamp(18px,3vw,32px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#13241f,#0b151a);animation:arrive .7s ease both}
+.message p{font:clamp(17px,1.6vw,21px)/1.6 Georgia,serif;margin:0 0 15px}
+.sign{color:var(--accent);font-size:14px;line-height:1.7;margin-top:20px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.actions button{font-size:13px;padding:9px 15px}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.layout{grid-template-columns:1fr;gap:12px}.stage{padding:10px 10px max(16px,env(safe-area-inset-bottom))}.scene{border-radius:16px}.top{margin:4px 2px 9px}.message{margin-top:12px}.message p{font-size:17px}pre{height:105px;min-height:105px;font-size:11px}.cover{padding:16px}.envelope{padding:28px 18px}.seal{width:90px;height:90px;margin:18px auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;scroll-behavior:auto!important}}
+</style></head><body>
+<section class="cover" id="cover"><div class="envelope">
+<div class="eyebrow">Christmas 2026 · A personal card</div>
+<svg class="seal" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="49" fill="none" stroke="currentColor" opacity=".5"/><path d="M24 39h62v39H24z M24 39l31 23 31-23 M24 78l22-23 M86 78L64 55" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M55 20l3 8 8 0-6 5 2 8-7-5-7 5 2-8-6-5h8z" fill="currentColor"/></svg>
+<h1>For Bill</h1><p>A Christmas tribute to leadership</p>
+<button class="primary" id="open">Open card ✦</button></div></section>
+<main class="stage" id="stage" hidden tabindex="-1">
+<header class="top"><div class="eyebrow">Christmas for Bill</div><span class="small">2026 / TYLER SEDER</span></header>
+<div class="layout"><div class="scene"><canvas id="tree" width="900" height="1020" role="img" aria-label="A glowing Christmas tree with snow, garlands, ornaments and gifts"></canvas></div>
+<aside class="side"><div class="terminal"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>christmas_tree.js</span></div>
+<pre id="code" aria-label="Tree rendering code"></pre><div class="progress"><i id="bar"></i></div><div class="status" id="status" role="status">Preparing tree…</div></div>
+<section class="message" id="message" hidden><div class="eyebrow">Merry Christmas</div><h2>Dear Bill,</h2><p>Thank you for your leadership and the trust you place in our team.</p><p>Your direction and commitment to Peachtree Town &amp; Country make it meaningful to be part of this team. I’m grateful for the opportunity to contribute and keep learning from your leadership.</p><p>Wishing you a joyful Christmas and a New Year filled with health, happiness, and continued success.</p>
+<div class="sign">Warm regards,<br>Tyler Seder<br>Peachtree Town &amp; Country</div></section>
+<div class="actions"><button id="skip">Skip animation</button><button id="replay" hidden>Replay tree ↻</button><button id="close">Close card</button></div></aside></div>
+</main><noscript><p>Please enable JavaScript to open this animated card.</p></noscript>
+<script>
+// Original, deterministic particle-tree renderer. The same renderer runs in
+// the interactive cards and in the offline animated previews.
+function createTreeRenderer(canvas, options, makeSurface) {
+  const W=600, H=680, SCALE=1.5, ctx=canvas.getContext('2d');
+  let state=options.seed>>>0;
+  function random(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
+  const range=(a,b)=>a+(b-a)*random(), pick=a=>a[Math.floor(random()*a.length)];
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const colors=options.foliage;
+  function layer(paint){
+    const surface=makeSurface(W*SCALE,H*SCALE), c=surface.getContext('2d');
+    c.scale(SCALE,SCALE); paint(c); return surface;
+  }
+  function glow(c,x,y,r,color,alpha=1){
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,color);g.addColorStop(1,'rgba(0,0,0,0)');
+    c.save();c.globalAlpha=alpha;c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore();
+  }
+  function star(c,x,y,r,color){
+    c.beginPath();
+    for(let i=0;i<10;i++){
+      const a=-Math.PI/2+i*Math.PI/5, d=i%2?r*.4:r;
+      const px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;
+      i?c.lineTo(px,py):c.moveTo(px,py);
+    }
+    c.closePath();c.fillStyle=color;c.fill();
+  }
+  const sky=layer(c=>{
+    const bg=c.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#050a10');bg.addColorStop(.62,'#0a151a');bg.addColorStop(1,'#080e13');
+    c.fillStyle=bg;c.fillRect(0,0,W,H);
+    glow(c,300,390,250,options.halo,.26);
+    for(let i=0;i<1000;i++){
+      const x=range(0,W),y=range(0,H),a=range(.12,.7),r=range(.35,1.35);
+      c.fillStyle='rgba(211,232,245,'+a+')';c.fillRect(x,y,r,r);
+    }
+    // The faint terminal grid under the tree.
+    for(let y=415;y<660;y+=6)for(let x=5;x<W;x+=7){
+      if(random()>.32){c.fillStyle='rgba(108,166,179,'+range(.025,.12)+')';c.fillRect(x,y,1.1,1.1)}
+    }
+    c.save();c.translate(300,579);c.scale(1,.20);
+    glow(c,0,0,216,options.halo,.48);c.restore();
+    for(let i=0;i<2100;i++){
+      const a=range(0,Math.PI*2),r=Math.sqrt(random());
+      const x=300+Math.cos(a)*205*r,y=575+Math.sin(a)*28*r;
+      c.fillStyle='rgba(180,213,218,'+range(.06,.48)*(1-r*.55)+')';
+      c.fillRect(x,y,range(.5,1.7),range(.5,1.3));
+    }
+  });
+  const tree=layer(c=>{
+    // Perspective projection of radial boughs. Their fine needles are
+    // individual monospaced glyphs and pixels, sorted by depth.
+    c.strokeStyle='#78573a';c.lineWidth=5;c.beginPath();
+    c.moveTo(300,565);c.quadraticCurveTo(296,340,300,99);c.stroke();
+    const needles=[];
+    for(let tier=0;tier<16;tier++){
+      const t=tier/16, y=544-t*433, radius=190*Math.pow(1-t,.83);
+      const count=Math.round(22-8*t), phase=range(0,Math.PI*2);
+      for(let b=0;b<count;b++){
+        const a=phase+b*Math.PI*2/count+range(-.06,.06);
+        const reach=radius*range(.79,1.06), ca=Math.cos(a),sa=Math.sin(a);
+        const branchY=y+range(-5,5);
+        for(let j=0;j<350;j++){
+          const u=range(.06,1), spread=(.10+Math.sin(Math.PI*u)*.9)*reach*.125;
+          const side=range(-spread,spread), radial=reach*u+range(-3,3);
+          const x=300+ca*radial-sa*side;
+          const z=sa*radial+ca*side;
+          const py=branchY-43*(1-u)+12*u*u+z*.135+range(-7,7)*(1-t*.45);
+          const depth=(z/radius+1)*.5;
+          needles.push({x,y:py,z:depth,t,bright:random(),size:range(1.0,2.1),glyph:pick(['·','·',':','+','1','0','/','\\'])});
+          if(j%7===0){
+            needles.push({x:x+range(-5,5),y:py-range(2,7),z:depth,t,bright:random(),size:1.1,glyph:':'});
+          }
+        }
+      }
+    }
+    needles.sort((a,b)=>a.z-b.z);
+    c.textAlign='center';c.textBaseline='middle';
+    for(const n of needles){
+      const index=Math.min(colors.length-1,Math.floor((n.bright*.78+n.z*.22)*colors.length));
+      c.fillStyle=colors[index];c.globalAlpha=range(.62,1)*(.74+n.z*.26);
+      if(n.bright>.69){
+        c.font='bold '+(4.1+n.size*1.15).toFixed(1)+'px monospace';
+        c.fillText(n.glyph,n.x,n.y);
+      }else c.fillRect(n.x,n.y,n.size,n.size*.85);
+    }
+    c.globalAlpha=1;
+  });
+  const decorations=layer(c=>{
+    // Red ribbon winds between the gold strands.
+    for(let i=0;i<2300;i++){
+      const t=i/2300,a=t*Math.PI*2*5.3+1.7,r=169*Math.pow(1-t,.83);
+      const z=Math.sin(a)*r,x=300+Math.cos(a)*r,y=537-t*424+z*.135;
+      if(Math.sin(a)<-.15)continue;
+      c.fillStyle=pick(['#a82e34','#c33c39','#e65545','#85272c']);
+      c.globalAlpha=range(.65,1);c.fillRect(x+range(-1,1),y+range(-3,3),range(1.3,2.7),range(1.3,2.7));
+    }
+    c.globalAlpha=1;
+    // A continuous spiral of warm, dotted garland wraps around the boughs.
+    for(let i=0;i<3100;i++){
+      const t=i/3100, a=t*Math.PI*2*7.2+options.phase;
+      const r=177*Math.pow(1-t,.83), z=Math.sin(a)*r;
+      const x=300+Math.cos(a)*r, y=538-t*426+z*.135;
+      const front=Math.sin(a)>-.15;
+      c.fillStyle=front?pick(['#e9b759','#f8d982','#fff0b0','#cb863a']):'#806a3c';
+      c.globalAlpha=front?range(.64,1):.43;
+      c.fillRect(x+range(-1.8,1.8),y+range(-1.8,1.8),range(1.3,2.8),range(1.3,2.8));
+      if(front&&i%51===0)glow(c,x,y,10,'rgba(255,203,91,.75)',.8);
+    }
+    c.globalAlpha=1;
+    for(let i=0;i<230;i++){
+      const t=range(.01,.98),a=range(.08,Math.PI-.08),r=190*Math.pow(1-t,.83)*range(.45,.96);
+      const x=300+Math.cos(a)*r,y=540-t*430+Math.sin(a)*r*.135;
+      const col=pick(['#ffdb83','#ff9e62','#f7544a','#80b9ff','#abf6b5']);
+      if(i%5===0)glow(c,x,y,7,col,.5);
+      c.fillStyle=col;c.fillRect(x-1,y-1,2.3,2.3);
+    }
+    const ornaments=[];
+    for(let tier=0;tier<13;tier++){
+      const t=(tier+.5)/15, r=160*Math.pow(1-t,.83);
+      for(let j=0;j<3;j++){
+        const a=range(.13,Math.PI-.13),x=300+Math.cos(a)*r*range(.55,.94);
+        const y=540-t*423+Math.sin(a)*r*.135+range(-5,5);
+        ornaments.push({x,y,r:range(5,9)*(1-t*.3),color:pick(options.baubles)});
+      }
+    }
+    for(const o of ornaments){
+      const {x,y,r,color}=o;
+      glow(c,x,y,r*2.1,color,.32);
+      c.fillStyle='#e4b969';c.fillRect(x-1.5,y-r-3,3,3);
+      const g=c.createRadialGradient(x-r*.35,y-r*.45,.5,x,y,r);
+      g.addColorStop(0,'#fff2d4');g.addColorStop(.22,color);g.addColorStop(1,'#451d22');
+      c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+      c.fillStyle='rgba(255,242,198,.7)';c.fillRect(x-r*.45,y-r*.52,1.6,1.6);
+    }
+    glow(c,300,82,42,'rgba(255,218,133,.8)',.9);
+    glow(c,300,82,13,'rgba(255,235,171,1)',1);
+    star(c,300,82,17,'#ffe4a0');star(c,300,82,9,'#fff4cd');
+  });
+  const gifts=layer(c=>{
+    function box(x,y,w,h,base,ribbon){
+      const d=w*.22;
+      glow(c,x+w/2,y+h, w*.9,'rgba(255,199,102,.25)',.5);
+      const face=c.createLinearGradient(x,y,x+w,y+h);
+      face.addColorStop(0,base);face.addColorStop(1,'#18262b');
+      c.fillStyle=face;c.fillRect(x,y,w,h);
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+d,y-d*.5);c.lineTo(x+w+d,y-d*.5);c.lineTo(x+w,y);c.closePath();
+      c.fillStyle=base;c.fill();
+      c.beginPath();c.moveTo(x+w,y);c.lineTo(x+w+d,y-d*.5);c.lineTo(x+w+d,y+h-d*.5);c.lineTo(x+w,y+h);c.closePath();
+      c.fillStyle='#263340';c.fill();
+      for(let yy=y+1;yy<y+h;yy+=2)for(let xx=x+1;xx<x+w;xx+=2){
+        c.fillStyle='rgba(255,222,175,'+range(.10,.58)+')';c.fillRect(xx,yy,1.1,1.1);
+      }
+      c.fillStyle=ribbon;c.fillRect(x+w*.43,y,w*.15,h);
+      c.fillRect(x,y+h*.38,w,Math.max(3,h*.13));
+      c.strokeStyle=ribbon;c.lineWidth=2;
+      c.beginPath();c.ellipse(x+w*.44,y-3,w*.13,4,-.4,0,Math.PI*2);c.stroke();
+      c.beginPath();c.ellipse(x+w*.62,y-3,w*.13,4,.4,0,Math.PI*2);c.stroke();
+    }
+    box(142,556,46,35,'#a62d38','#f0c66b');
+    box(393,551,43,41,options.gift,'#f1ce83');
+    box(186,576,28,22,options.gift,'#edbd69');
+    box(348,577,30,24,'#26734c','#f0c66b');
+  });
+  const snow=Array.from({length:155},()=>({x:range(0,W),y:range(0,H),r:range(.5,1.9),v:range(10,34),phase:range(0,6.28)}));
+  function drawTree(progress,time){
+    const p=clamp(progress);
+    ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+    ctx.clearRect(0,0,W,H);ctx.drawImage(sky,0,0,W,H);
+    const grow=clamp((p-.06)/.58);
+    if(grow>0){
+      ctx.save();ctx.beginPath();ctx.rect(0,92,W,Math.max(0,475*grow));ctx.clip();
+      ctx.drawImage(tree,0,0,W,H);ctx.restore();
+    }
+    const deco=clamp((p-.49)/.34);
+    if(deco>0){
+      ctx.save();ctx.beginPath();ctx.rect(0,66,W,500*deco);ctx.clip();
+      ctx.drawImage(decorations,0,0,W,H);ctx.restore();
+    }
+    // The topper arrives first and glows throughout the build.
+    if(p>.015){
+      ctx.save();ctx.globalAlpha=clamp(p/.08)*(.88+.12*Math.sin(time*2));
+      glow(ctx,300,82,30,'rgba(255,220,145,.8)',.85);star(ctx,300,82,13,'#ffe7aa');ctx.restore();
+    }
+    const gp=clamp((p-.78)/.2);
+    if(gp>0){ctx.save();ctx.globalAlpha=gp;ctx.translate(0,(1-gp)*12);ctx.drawImage(gifts,0,0,W,H);ctx.restore()}
+    if(p>.83){
+      // Small moving highlights keep the completed tree alive.
+      for(let i=0;i<24;i++){
+        const t=((i*37)%100)/100, a=i*2.39996, r=153*Math.pow(1-t,.83);
+        const x=300+Math.cos(a)*r,y=537-t*426+Math.sin(a)*r*.135;
+        const a1=Math.pow(Math.max(0,Math.sin(time*2.1+i*1.7)),8)*.9;
+        if(a1>.05)glow(ctx,x,y,8,'rgba(255,232,164,.9)',a1);
+      }
+    }
+    ctx.fillStyle='#dcebf2';
+    for(const s of snow){
+      const y=(s.y+time*s.v)%(H+20)-10;
+      const x=(s.x+Math.sin(time*.6+s.phase)*13+W)%W;
+      ctx.globalAlpha=.26+s.r*.23;ctx.fillRect(x,y,s.r,s.r);
+    }
+    ctx.globalAlpha=1;
+  }
+  return {drawTree};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={createTreeRenderer};
+
+const settings={"seed":71,"phase":0.4,"halo":"#3d8655","gift":"#235fa0","foliage":["#103b27","#185638","#237546","#369657","#55a76a","#7cbd7b"],"baubles":["#b12d34","#e54c3c","#d69a32","#2477a6"]};
+const byId=id=>document.getElementById(id);
+const cover=byId('cover'),stage=byId('stage'),message=byId('message'),canvas=byId('tree');
+const makeSurface=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const lines=[
+ '// Christmas tree renderer',
+ 'const seed = '+settings.seed+';',
+ 'const tree = createTreeRenderer(',
+ '  canvas, settings, makeSurface',
+ ');',
+ 'tree.drawTree(progress, time);',
+ '// Add garlands, lights and gifts',
+ 'tree.drawTree(1, time);',
+ '// Merry Christmas, Bill!',
+ 'const greeting = "With gratitude";'
+];
+const source=lines.join('\n');
+function highlight(s){
+ const frag=document.createDocumentFragment();
+ for(const line of s.split('\n')){
+  const row=document.createElement('span');
+  if(line.trim().startsWith('//')){row.className='comment';row.textContent=line}
+  else{
+   const parts=line.split(/("[^"]*"|\b(?:const|createTreeRenderer|drawTree)\b|\b\d+\b)/g);
+   for(const part of parts){const el=document.createElement('span');
+    el.className=part.startsWith('"')?'str':part==='const'?'kw':/^(createTreeRenderer|drawTree)$/.test(part)?'fn':/^\d+$/.test(part)?'num':'';
+    el.textContent=part;row.appendChild(el)}
+  }
+  frag.appendChild(row);frag.appendChild(document.createTextNode('\n'));
+ }
+ byId('code').replaceChildren(frag);byId('code').scrollTop=byId('code').scrollHeight;
+}
+let renderer=null,frame=0,start=0,complete=false,running=false,last=0,elapsed=0;
+const duration=6500,reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function finish(){
+ complete=true;message.hidden=false;byId('skip').hidden=true;byId('replay').hidden=false;
+ byId('bar').style.width='100%';byId('status').textContent='Tree complete ✦';highlight(source);
+}
+function tick(now){
+ if(!running)return;
+ if(!start)start=now;
+ if(!last||now-last>=32){
+  elapsed=now-start;let p=Math.min(1,elapsed/duration);
+  renderer.drawTree(p,elapsed/1000);
+  if(!complete){
+   highlight(source.slice(0,Math.floor(source.length*p)));
+   byId('bar').style.width=(p*100).toFixed(1)+'%';
+   byId('status').textContent=p<.58?'Growing branches…':p<.87?'Lighting the tree…':'Placing gifts…';
+   if(p===1)finish();
+  }
+  last=now;
+ }
+ frame=requestAnimationFrame(tick);
+}
+function begin(){
+ cancelAnimationFrame(frame);running=false;complete=false;start=0;last=0;elapsed=0;
+ message.hidden=true;byId('skip').hidden=false;byId('replay').hidden=true;
+ byId('bar').style.width='0%';byId('status').textContent='Preparing tree…';highlight('');
+ if(!renderer)renderer=createTreeRenderer(canvas,settings,makeSurface);
+ if(reduce.matches){renderer.drawTree(1,0);finish();return}
+ running=true;frame=requestAnimationFrame(tick);
+}
+byId('open').addEventListener('click',()=>{
+ cover.hidden=true;stage.hidden=false;stage.focus({preventScroll:true});
+ requestAnimationFrame(()=>requestAnimationFrame(begin));
+});
+byId('skip').addEventListener('click',()=>{
+ if(!renderer)return;
+ start=performance.now()-duration;renderer.drawTree(1,duration/1000);finish();
+});
+byId('replay').addEventListener('click',begin);
+byId('close').addEventListener('click',()=>{
+ running=false;cancelAnimationFrame(frame);stage.hidden=true;cover.hidden=false;byId('open').focus();
+});
+document.addEventListener('visibilitychange',()=>{
+ if(!running)return;
+ if(document.hidden){cancelAnimationFrame(frame)}
+ else{start=performance.now()-elapsed;last=0;frame=requestAnimationFrame(tick)}
+});
+</script></body></html>
