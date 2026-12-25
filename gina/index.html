@@ -60,7 +60,7 @@ function createTreeRenderer(canvas,options){
 const ctx=canvas.getContext('2d'),W=600,H=680;let seed=options.seed;
 function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const points=[],snow=[],chars=['&','%','x','+','*','#','v','w',':'];
-for(let i=0;i<4200;i++){let t=rnd(), tier=Math.floor(t*16)/16, f=(t*16)%1;
+for(let i=0;i<5000;i++){let t=rnd(), tier=Math.floor(t*16)/16, f=(t*16)%1;
 let radius=(1-tier)*190*(.72+.28*f),a=rnd()*Math.PI*2,rad=radius*Math.sqrt(rnd());
 points.push({x:Math.cos(a)*rad,z:Math.sin(a)*rad,y:540-t*420+Math.sin(f*Math.PI)*8,g:chars[Math.floor(rnd()*chars.length)],c:Math.floor(rnd()*options.foliage.length),size:4+rnd()*3})}
 for(let i=0;i<220;i++)snow.push({x:rnd()*W,y:rnd()*H,s:1+rnd()*2,v:8+rnd()*22});
@@ -139,7 +139,7 @@ function begin(){
  message.hidden=true;byId('skip').hidden=false;byId('replay').hidden=true;
  byId('bar').style.width='0%';byId('status').textContent='Preparing tree…';highlight('');
  if(!renderer)renderer=createTreeRenderer(canvas,settings,makeSurface);
- if(reduce.matches){renderer.drawTree(1,0);finish();return}
+ // The tree animation is essential to this card and plays on every device.
  running=true;frame=requestAnimationFrame(tick);
 }
 byId('open').addEventListener('click',()=>{
